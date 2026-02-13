@@ -2,69 +2,66 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Kiss Approval System 💋</title>
+<title>Kiss Power 💋</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 body{
  margin:0;
  font-family:Segoe UI, sans-serif;
- background:black;
- color:#00ffcc;
+ background:linear-gradient(135deg,#ff4e8a,#ff0066);
+ color:white;
  text-align:center;
 }
 
 .container{
- padding:40px 20px;
- max-width:700px;
+ padding:50px 20px;
+ max-width:600px;
  margin:auto;
 }
 
-.panel{
- border:2px solid #00ffcc;
- border-radius:20px;
- padding:30px;
- margin:20px 0;
- box-shadow:0 0 20px #00ffcc;
-}
+h1{font-size:2.5rem;}
 
-button{
- background:#00ffcc;
+.button{
+ background:white;
+ color:#ff0066;
  border:none;
- padding:12px 28px;
- border-radius:20px;
- font-size:16px;
+ padding:20px 40px;
+ font-size:20px;
+ border-radius:50px;
  cursor:pointer;
- margin:10px;
+ margin-top:30px;
 }
 
-.hidden{display:none;}
-
-/* progress bar */
 .bar{
  width:100%;
- background:#003333;
+ height:25px;
+ background:rgba(255,255,255,0.3);
  border-radius:20px;
+ margin-top:25px;
  overflow:hidden;
- height:20px;
- margin-top:15px;
 }
 
 .fill{
  height:100%;
  width:0%;
- background:#00ffcc;
- transition:0.3s;
+ background:white;
+ transition:0.05s;
 }
 
-/* kiss floating */
+#result{
+ display:none;
+ margin-top:40px;
+}
+
 .kiss{
  position:fixed;
- font-size:25px;
- animation:float 3s linear forwards;
+ font-size:30px;
+ animation:fly 3s linear forwards;
 }
-@keyframes float{
- to{transform:translateY(-120px); opacity:0;}
+
+@keyframes fly{
+ to{transform:translateY(-200px);opacity:0;}
 }
 </style>
 </head>
@@ -73,71 +70,69 @@ button{
 
 <div class="container">
 
-<h1>💋 KISS PERMISSION SYSTEM 💋</h1>
+<h1>Motki Bubu 💋</h1>
+<p>Press & hold to send kiss to Motka Dudu 😏</p>
 
-<div class="panel">
- <p>Scanning Motki Bubu emotional status…</p>
+<button class="button"
+ onmousedown="start()"
+ onmouseup="stop()"
+ ontouchstart="start()"
+ ontouchend="stop()">
+ HOLD 💋
+</button>
 
- <div class="bar">
-  <div class="fill" id="progress"></div>
- </div>
-
- <p id="scanText">Initializing scan…</p>
-
- <button onclick="scan()">Start Scan</button>
+<div class="bar">
+ <div class="fill" id="power"></div>
 </div>
 
-<div class="panel hidden" id="resultBox">
- <h2>Scan Complete ✅</h2>
+<p id="msg"></p>
 
- <p>
- Love level detected: <strong>999% 😳</strong><br>
- Danger level: Extremely Cute ⚠️
- </p>
-
- <h2>KISS APPROVED 💋</h2>
- <p>Motka Dudu officially allowed unlimited kisses 😌</p>
-
- <button onclick="kissRain()">Send Kiss Attack 💋</button>
+<div id="result">
+ <h1>💋 KISS RECEIVED 💋</h1>
+ <p>Motka Dudu officially blushing now 😌❤️</p>
+ <h2>Happy Kiss Day Motki Bubu 💕</h2>
 </div>
 
 </div>
 
 <script>
 
-let percent = 0;
+let value=0;
+let timer;
 
-function scan(){
- let bar = document.getElementById("progress");
- let text = document.getElementById("scanText");
+function start(){
+ timer=setInterval(()=>{
+   value+=1;
+   if(value>100) value=100;
+   power.style.width=value+"%";
 
- let interval = setInterval(()=>{
-   percent += Math.random()*12;
+   if(value<40) msg.innerHTML="Itna slow? 😏";
+   else if(value<80) msg.innerHTML="Ohooo getting serious 😌";
+   else msg.innerHTML="Danger level romance 😳";
 
-   if(percent >= 100){
-     percent = 100;
-     clearInterval(interval);
-     text.innerHTML = "Emotional system overloaded ❤️";
-     document.getElementById("resultBox").classList.remove("hidden");
+   if(value===100){
+     clearInterval(timer);
+     showLove();
    }
-
-   bar.style.width = percent + "%";
-
-   if(percent<30) text.innerHTML="Checking cuteness level...";
-   else if(percent<60) text.innerHTML="Analyzing smile impact...";
-   else if(percent<90) text.innerHTML="Heartbeat unstable...";
-   else text.innerHTML="Final approval processing...";
- },200);
+ },40);
 }
 
-/* kiss attack */
-function kissRain(){
- for(let i=0;i<30;i++){
+function stop(){
+ clearInterval(timer);
+ if(value<100){
+   msg.innerHTML="Arre hold properly Motki Bubu 😈";
+ }
+}
+
+function showLove(){
+ result.style.display="block";
+
+ for(let i=0;i<40;i++){
   let k=document.createElement("div");
   k.className="kiss";
   k.innerHTML="💋";
   k.style.left=Math.random()*100+"vw";
-  k.style.top="80%";
+  k.style.bottom="0px";
   document.body.appendChild(k);
   setTimeout(()=>k.remove(),3000);
  }
