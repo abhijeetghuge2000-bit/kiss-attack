@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kiss Approval System 💋</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+ margin:0;
+ font-family:Segoe UI, sans-serif;
+ background:black;
+ color:#00ffcc;
+ text-align:center;
+}
+
+.container{
+ padding:40px 20px;
+ max-width:700px;
+ margin:auto;
+}
+
+.panel{
+ border:2px solid #00ffcc;
+ border-radius:20px;
+ padding:30px;
+ margin:20px 0;
+ box-shadow:0 0 20px #00ffcc;
+}
+
+button{
+ background:#00ffcc;
+ border:none;
+ padding:12px 28px;
+ border-radius:20px;
+ font-size:16px;
+ cursor:pointer;
+ margin:10px;
+}
+
+.hidden{display:none;}
+
+/* progress bar */
+.bar{
+ width:100%;
+ background:#003333;
+ border-radius:20px;
+ overflow:hidden;
+ height:20px;
+ margin-top:15px;
+}
+
+.fill{
+ height:100%;
+ width:0%;
+ background:#00ffcc;
+ transition:0.3s;
+}
+
+/* kiss floating */
+.kiss{
+ position:fixed;
+ font-size:25px;
+ animation:float 3s linear forwards;
+}
+@keyframes float{
+ to{transform:translateY(-120px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💋 KISS PERMISSION SYSTEM 💋</h1>
+
+<div class="panel">
+ <p>Scanning Motki Bubu emotional status…</p>
+
+ <div class="bar">
+  <div class="fill" id="progress"></div>
+ </div>
+
+ <p id="scanText">Initializing scan…</p>
+
+ <button onclick="scan()">Start Scan</button>
+</div>
+
+<div class="panel hidden" id="resultBox">
+ <h2>Scan Complete ✅</h2>
+
+ <p>
+ Love level detected: <strong>999% 😳</strong><br>
+ Danger level: Extremely Cute ⚠️
+ </p>
+
+ <h2>KISS APPROVED 💋</h2>
+ <p>Motka Dudu officially allowed unlimited kisses 😌</p>
+
+ <button onclick="kissRain()">Send Kiss Attack 💋</button>
+</div>
+
+</div>
+
+<script>
+
+let percent = 0;
+
+function scan(){
+ let bar = document.getElementById("progress");
+ let text = document.getElementById("scanText");
+
+ let interval = setInterval(()=>{
+   percent += Math.random()*12;
+
+   if(percent >= 100){
+     percent = 100;
+     clearInterval(interval);
+     text.innerHTML = "Emotional system overloaded ❤️";
+     document.getElementById("resultBox").classList.remove("hidden");
+   }
+
+   bar.style.width = percent + "%";
+
+   if(percent<30) text.innerHTML="Checking cuteness level...";
+   else if(percent<60) text.innerHTML="Analyzing smile impact...";
+   else if(percent<90) text.innerHTML="Heartbeat unstable...";
+   else text.innerHTML="Final approval processing...";
+ },200);
+}
+
+/* kiss attack */
+function kissRain(){
+ for(let i=0;i<30;i++){
+  let k=document.createElement("div");
+  k.className="kiss";
+  k.innerHTML="💋";
+  k.style.left=Math.random()*100+"vw";
+  k.style.top="80%";
+  document.body.appendChild(k);
+  setTimeout(()=>k.remove(),3000);
+ }
+}
+
+</script>
+
+</body>
+</html>
